@@ -1,0 +1,205 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8f5f0;
+    color: #302116;
+    min-height: 100vh;
+}
+
+.hero {
+    background: linear-gradient(135deg, #382014, #795039, #a8794f);
+    color: white;
+    text-align: center;
+    padding: 65px 20px 75px;
+}
+
+.coffee-logo {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.tag, .small-heading {
+    color: #d6aa78;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 43px);
+    margin: 12px 0;
+}
+
+.hero > p:last-child {
+    color: #eee0d2;
+    font-size: 15px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: -25px auto 0;
+    padding: 35px 25px;
+    background: #fff;
+    border-radius: 22px;
+    position: relative;
+    box-shadow: 0 12px 35px rgba(60, 35, 15, 0.08);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin-top: 5px;
+}
+
+.total-box {
+    background: #f5eee5;
+    border-radius: 12px;
+    padding: 12px 20px;
+    text-align: center;
+}
+
+.total-box span {
+    display: block;
+    font-size: 25px;
+    font-weight: 800;
+    color: #86542e;
+}
+
+.total-box small {
+    color: #806c5c;
+}
+
+.coffee-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.coffee-card {
+    border: 1px solid #eee5da;
+    background: #fffdfa;
+    border-radius: 18px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: 0.25s;
+}
+
+.coffee-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(70, 40, 15, 0.09);
+}
+
+.coffee-icon {
+    width: 75px;
+    height: 75px;
+    background: #f4e9dc;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    margin: 0 auto 15px;
+}
+
+.coffee-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.description {
+    color: #83786e;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 45px;
+}
+
+.vote-info {
+    display: flex;
+    justify-content: space-between;
+    background: #f5eee5;
+    border-radius: 9px;
+    padding: 12px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.vote-count {
+    color: #8b552c;
+    font-size: 17px;
+}
+
+.vote-button {
+    width: 100%;
+    border: none;
+    background: #81502e;
+    color: white;
+    padding: 13px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.vote-button:hover {
+    background: #59331d;
+}
+
+.vote-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.message {
+    text-align: center;
+    margin-top: 22px;
+    min-height: 25px;
+    color: #287b43;
+    font-weight: 600;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: #8b7b6b;
+    font-size: 13px;
+    line-height: 2;
+}
+
+@media(max-width: 800px) {
+    .coffee-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .coffee-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .container {
+        padding: 25px 15px;
+    }
+}

@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Rating Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="hero">
+    <div class="coffee-logo">☕</div>
+    <p class="tag">WELCOME TO THE COFFEE CLUB</p>
+    <h1>Rate Your Favourite Coffee</h1>
+    <p>Discover, vote and celebrate the coffee you love!</p>
+</header>
+
+<main class="container">
+
+    <div class="section-heading">
+        <div>
+            <p class="small-heading">COMMUNITY FAVOURITES</p>
+            <h2>Choose Your Coffee</h2>
+        </div>
+        <div class="total-box">
+            <span id="totalVotes">0</span>
+            <small>Total Votes</small>
+        </div>
+    </div>
+
+    <div class="coffee-grid" id="coffeeList">
+        {% for coffee in coffees %}
+        <article class="coffee-card" id="coffee-{{ coffee.id }}">
+            <div class="coffee-icon">{{ coffee.emoji }}</div>
+            <h3>{{ coffee.name }}</h3>
+            <p class="description">{{ coffee.description }}</p>
+
+            <div class="vote-info">
+                <span>❤️ Votes</span>
+                <strong class="vote-count">{{ coffee.votes }}</strong>
+            </div>
+
+            <button class="vote-button"
+                    onclick="voteCoffee({{ coffee.id }}, this)">
+                + Vote for this Coffee
+            </button>
+        </article>
+        {% endfor %}
+    </div>
+
+    <p id="message" class="message" aria-live="polite"></p>
+
+</main>
+
+<footer>
+    <p>Made with ☕ and ❤️ | Coffee Rating Application</p>
+    <p>Powered by Python Flask and SQLite</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
